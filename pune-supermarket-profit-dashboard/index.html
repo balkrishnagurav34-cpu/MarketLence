@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pune supermarket chain sales and profit analysis dashboard">
+<title>MarketLens | Supermarket Profit Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-icon">M</span><span>Market<span>Lens</span></span></a>
+  <div class="side-caption">SUPERMARKET INTELLIGENCE</div>
+  <nav>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#branches">⌂ <span>Branch performance</span></a>
+    <a class="nav" href="#products">▣ <span>Product profitability</span></a>
+    <a class="nav" href="#customers">♙ <span>Customer insights</span></a>
+    <a class="nav" href="#recommendations">✧ <span>Recommendations</span></a>
+  </nav>
+  <div class="side-bottom"><div class="side-note"><b>DATA ANALYST BRIEF</b><p>Find where profit is leaking and what management should change.</p><span>DATASET · 2026</span></div><div class="side-user"><div class="user-avatar">DA</div><div><b>Data Analyst</b><small>Pune Retail Group</small></div></div></div>
+</aside>
+<main class="main" id="overview">
+<header class="topbar"><div class="top-left"><button id="menuBtn" class="menu-btn">☰</button><div><div class="overline">PUNE RETAIL GROUP / BUSINESS INTELLIGENCE</div><h1>Profit Intelligence Dashboard</h1></div></div><div class="top-right"><button class="icon-btn sound-on" id="soundBtn" title="Toggle click sound">🔊</button><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="export-btn" id="exportBtn">↓ Export filtered data</button></div></header>
+<section class="intro"><div><h2>Sales are growing. Is profit keeping up?</h2><p>Explore 3,840 sales records across five Pune branches to identify margin leaks and opportunities.</p></div><div class="filters"><select id="branchFilter"><option value="All">All branches</option></select><select id="monthFilter"><option value="All">All months</option></select></div></section>
+<section class="kpis">
+ <article class="kpi"><div class="kpi-label">Gross revenue <span class="kpi-symbol purple">₹</span></div><strong id="revenueKpi">—</strong><small>Before discounts</small></article>
+ <article class="kpi"><div class="kpi-label">Net sales <span class="kpi-symbol blue">↘</span></div><strong id="netKpi">—</strong><small>After discounts</small></article>
+ <article class="kpi"><div class="kpi-label">Total profit <span class="kpi-symbol green">⌁</span></div><strong id="profitKpi">—</strong><small id="profitSub">After purchase cost</small></article>
+ <article class="kpi"><div class="kpi-label">Profit margin <span class="kpi-symbol orange">％</span></div><strong id="marginKpi">—</strong><small>Profit ÷ net sales</small></article>
+ <article class="kpi"><div class="kpi-label">Average order value <span class="kpi-symbol violet">▤</span></div><strong id="aovKpi">—</strong><small>Net sales ÷ orders</small></article>
+</section>
+<section class="grid two">
+ <article class="panel" id="branches"><div class="panel-head"><div><h3>Branch performance</h3><p>Revenue and profit by location</p></div><span class="tag">5 BRANCHES</span></div><div class="chart-box tall"><canvas id="branchChart"></canvas></div><div class="legend-list" style="display:flex;gap:16px;margin-top:10px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#1d4ed8;margin-right:6px"></i>Revenue</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#14b8a6;margin-right:6px"></i>Profit</span></div><div id="branchRanking" class="ranking"></div></article>
+ <article class="panel"><div class="panel-head"><div><h3>Monthly sales trend</h3><p>Revenue vs. profit across the year</p></div><span class="tag">2026</span></div><div class="chart-box tall"><canvas id="monthChart"></canvas></div><div class="callout" id="seasonInsight"></div></article>
+</section>
+<section class="grid two">
+ <article class="panel" id="products"><div class="panel-head"><div><h3>Products destroying profit</h3><p>Lowest cumulative profit products</p></div><span class="tag danger-tag">LOSS WATCH</span></div><div id="lossProducts" class="bar-list"></div></article>
+ <article class="panel"><div class="panel-head"><div><h3>Profit margin by category</h3><p>Which categories keep the most value?</p></div><span class="tag">MARGIN %</span></div><div id="categoryMargins" class="bar-list"></div></article>
+</section>
+<section class="grid three">
+ <article class="panel compact"><div class="panel-head"><div><h3>Payment preferences</h3><p>Share of transactions</p></div></div><div class="donut-area"><div id="paymentDonut" class="donut"><div><b id="paymentTopPct">—</b><small id="paymentTopName">Top method</small></div></div></div><div id="paymentLegend" class="legend-list"></div></article>
+ <article class="panel compact" id="customers"><div class="panel-head"><div><h3>Repeat customers</h3><p>Customers with more than 5 orders</p></div></div><div class="repeat-number" id="repeatCount">—</div><p class="repeat-caption">customers purchased more than five times</p><div id="repeatLeaders" class="leader-list"></div></article>
+ <article class="panel compact"><div class="panel-head"><div><h3>Discount impact</h3><p>Profit by discount band</p></div></div><div id="discountImpact" class="discount-list"></div><p class="footnote">Negative profit in high-discount bands signals a pricing review opportunity.</p></article>
+</section>
+<section class="panel recommendations" id="recommendations"><div class="panel-head"><div><h3>Management action plan</h3><p>Recommended actions based on the uploaded dataset</p></div><span class="tag insight-tag">DATA-LED INSIGHTS</span></div><div id="actions" class="actions-grid"></div></section>
+<section class="panel data-panel"><div class="panel-head"><div><h3>Transaction explorer</h3><p>Search and inspect the source records</p></div><span id="rowCount" class="tag">— RECORDS</span></div><div class="table-controls"><input id="searchInput" placeholder="Search order, customer, product..." type="search"><select id="statusLikeFilter" aria-label="Filter profit"><option value="All">All profit outcomes</option><option value="Loss">Loss-making rows</option><option value="Profit">Profitable rows</option></select></div><div class="table-wrap"><table><thead><tr><th>ORDER</th><th>DATE</th><th>CUSTOMER</th><th>BRANCH</th><th>PRODUCT</th><th>NET SALES</th><th>PROFIT</th><th>DISCOUNT</th></tr></thead><tbody id="dataRows"></tbody></table></div><div class="table-foot"><span id="tableStatus">—</span><button id="resetBtn" class="text-btn">Reset filters</button></div></section>
+<footer>MarketLens · Supermarket Profit Intelligence · Analysis of the supplied CSV dataset · All amounts in INR</footer>
+</main></div><div id="toast" class="toast" role="status"></div>
+<script src="data.js"></script><script src="script.js"></script>
+</body></html>
